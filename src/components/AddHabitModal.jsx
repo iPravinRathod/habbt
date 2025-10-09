@@ -8,57 +8,122 @@ import {
 	ModalHeader,
 } from "flowbite-react";
 import { useState } from "react";
+import Alert from "../utils/AlertService";
 
-export default function AddHabitModal() {
+export default function AddHabitModal({ addHabitHandler }) {
 	const [openModal, setOpenModal] = useState(false);
+	const [inputData, setInputData] = useState({
+		category: "select",
+		habitName: "",
+		frequency: "Frequency",
+		startDate: "",
+		endDate: "",
+		completed: false,
+	});
+
+	const saveHabitHandler = () => {
+		addHabitHandler(inputData);
+		setOpenModal(false);
+		Alert.success("Habit Added");
+	};
 
 	return (
 		<>
 			<Button onClick={() => setOpenModal(true)}>Add</Button>
-			<Modal show={openModal} onClose={() => setOpenModal(false)}>
+			<Modal
+				show={openModal}
+				onClose={() => setOpenModal(false)}
+				className="bg-green-300"
+			>
 				<ModalHeader>Add Habit</ModalHeader>
-				<ModalBody>
+				<ModalBody className="bg-sky-300">
 					<div className="space-y-6">
-						<p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-							With less than a month to go before the European
-							Union enacts new consumer privacy laws for its
-							citizens, companies around the world are updating
-							their terms of service agreements to comply.
-						</p>
-						<p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-							The European Union’s General Data Protection
-							Regulation (G.D.P.R.) goes into effect on May 25 and
-							is meant to ensure a common set of data rights in
-							the European Union. It requires organizations to
-							notify users as soon as possible of high-risk data
-							breaches that could personally affect them.
-						</p>
-
-						<select name="" id="">
-							<option value="1">Category</option>
-							<option value="1">Art</option>
-							<option value="2">Social</option>
-							<option value="3">Health</option>
+						<select
+							name=""
+							id=""
+							className="w-full"
+							value={inputData.category}
+							onChange={(e) => {
+								setInputData({
+									...inputData,
+									category: e.target.value,
+								});
+							}}
+						>
+							<option value="select" disabled>
+								Select Category
+							</option>
+							<option value="Art">Art</option>
+							<option value="Social">Social</option>
+							<option value="Health">Health</option>
 						</select>
 
 						<input
 							type="text"
 							name=""
 							id=""
-							placeholder="Habit Name"
+							placeholder="Enter Habit Name"
+							className="w-full"
+							value={inputData.habitName}
+							onChange={(e) => {
+								setInputData({
+									...inputData,
+									habitName: e.target.value,
+								});
+							}}
 						/>
 
-						<select name="" id="">
-							<option value="1">Frequency</option>
-							<option value="1">Every day</option>
+						<select
+							name=""
+							id=""
+							className="w-full"
+							value={inputData.frequency}
+							onChange={(e) => {
+								setInputData({
+									...inputData,
+									frequency: e.target.value,
+								});
+							}}
+						>
+							<option value="Frequency" disabled>
+								Select Frequency
+							</option>
+							<option value="Every day">Every day</option>
 						</select>
-
-						<input type="date" name="" id="" />
-						<input type="date" name="" id="" />
+						<label htmlFor="startDate" className="w-[50%]">
+							Start Date
+						</label>
+						<input
+							type="date"
+							name=""
+							id="startDate"
+							className="w-full"
+							value={inputData.startDate}
+							onChange={(e) => {
+								setInputData({
+									...inputData,
+									startDate: e.target.value,
+								});
+							}}
+						/>
+						<label htmlFor="endDate">End Date</label>
+						<input
+							type="date"
+							name=""
+							id=""
+							className="w-full"
+							value={inputData.endDate}
+							onChange={(e) => {
+								setInputData({
+									...inputData,
+									endDate: e.target.value,
+								});
+							}}
+						/>
 					</div>
 				</ModalBody>
 				<ModalFooter>
-					<Button onClick={() => setOpenModal(false)}>Save</Button>
+					<Button onClick={saveHabitHandler}>Save</Button>
 					<Button
 						color="alternative"
 						onClick={() => setOpenModal(false)}
